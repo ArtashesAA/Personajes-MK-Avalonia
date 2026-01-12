@@ -1,0 +1,179 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:PersonajesAvalonia.ViewModels"
+        x:Class="PersonajesAvalonia.Views.MainWindow"
+        Width="900"
+        Height="450">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <!-- Datos personajes -->
+    <Grid ColumnDefinitions="*,300" Margin="20">
+        <StackPanel Spacing="8">
+            <!-- Nombre -->
+            <TextBlock Text="Nombre" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding Actual.Nombre}" IsEnabled="{Binding ModoEdicion}"/>
+
+            <!-- Armas -->
+            <TextBlock Text="Armas" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding Actual.Armas}" IsEnabled="{Binding ModoEdicion}"/>
+
+            <!-- Estado -->
+            <TextBlock Text="Estado" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding Actual.Estado}" IsEnabled="{Binding ModoEdicion}"/>
+
+            <!-- Alineación -->
+            <TextBlock Text="Alineación" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding Actual.Alineacion}" IsEnabled="{Binding ModoEdicion}"/>
+
+            <!-- Aliados -->
+            <TextBlock Text="Aliados" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding Actual.Aliados}" IsEnabled="{Binding ModoEdicion}"/>
+
+            <!-- Enemigos -->
+            <TextBlock Text="Enemigos" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding Actual.Enemigos}" IsEnabled="{Binding ModoEdicion}"/>
+            
+            <!-- Botones para listar personajes -->
+            <StackPanel Orientation="Horizontal" Spacing="20">
+                
+                <!-- Estilos de botones de navegación -->
+                <StackPanel.Styles>
+                    <Style Selector="Button">
+                        <Setter Property="Background" Value="#006988"/>
+                        <Setter Property="Foreground" Value="White"/>
+                    </Style>
+                </StackPanel.Styles>
+                
+                <!-- Botón anterior -->
+                <Button Content="Anterior" Command="{Binding AnteriorCommand}" IsVisible="{Binding MostrarBotonesNormales}"/> 
+
+                <!-- Botón siguiente -->
+                <Button Content="Siguiente" Command="{Binding SiguienteCommand}" IsVisible="{Binding MostrarBotonesNormales}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Botones normales -->
+        <StackPanel Grid.Column="1" Spacing="8" HorizontalAlignment="Center" IsVisible="{Binding MostrarBotonesNormales}">
+            
+            <!-- Imágen -->
+            <Image Source="{Binding FotoActual}"
+                   Width="200"
+                   Height="200"
+                   Stretch="Uniform"
+                   VerticalAlignment="Top"
+                   Margin="0,10,0,0"/>
+
+            <!-- Botón nuevo personaje -->
+            <StackPanel>
+                <!-- Estilos de botón ed nuevo personaje -->
+                <StackPanel.Styles>
+                    <Style Selector="Button">
+                        <Setter Property="Background" Value="#4CAF50"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="CornerRadius" Value="6"/>
+                        <Setter Property="Padding" Value="12,6"/>
+                    </Style>
+                </StackPanel.Styles>
+                
+                <Button Content="Nuevo Personaje"
+                        Command="{Binding NuevoPersonajeCommand}"
+                        HorizontalAlignment="Stretch" />
+            </StackPanel>
+            
+
+            <!-- Botones -->
+            <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
+                
+                <!-- Botón actualizar -->
+                <StackPanel>
+                    <!-- Estilos de botón ed actualizar personaje -->
+                    <StackPanel.Styles>
+                        <Style Selector="Button">
+                            <Setter Property="Background" Value="#1E88E5"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="CornerRadius" Value="6"/>
+                            <Setter Property="Padding" Value="12,6"/>
+                        </Style>
+                    </StackPanel.Styles>
+                    <Button Content="Actualizar"
+                        Command="{Binding ActualizarPersonajeCommand}"
+                        Width="100"/>
+                </StackPanel>
+                
+                <!-- Botón borrar -->
+                <StackPanel>
+                    <!-- Estilos de botón de borrar personaje -->
+                    <StackPanel.Styles>
+                        <Style Selector="Button">
+                            <Setter Property="Background" Value="#F44336"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="CornerRadius" Value="6"/>
+                            <Setter Property="Padding" Value="12,6"/>
+                        </Style>
+
+                    </StackPanel.Styles>
+                        <Button Content="Borrar"
+                                Command="{Binding BorrarPersonajeCommand}"
+                                Width="100"/>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Botones de edición (Nuevo/Actualizar personaje) -->
+        <StackPanel Grid.Column="1" Spacing="8" HorizontalAlignment="Center" IsVisible="{Binding MostrarBotonesEdicion}">
+            
+            <!-- Imágen -->
+            <Image Source="{Binding FotoActual}"
+                   Width="200"
+                   Height="200"
+                   Stretch="Uniform"
+                   VerticalAlignment="Top"
+                   Margin="0,10,0,0"/>
+    
+            <!-- Botón seleccionar imagen -->
+            <Button Content="Seleccionar Imagen"
+                    Command="{Binding SeleccionarImagenCommand}"
+                    HorizontalAlignment="Stretch" />
+
+            <!-- Botones -->
+            <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
+                
+                <!-- Botón aceptar -->
+                <StackPanel>
+                    <!-- Estilos de botón de aceptar nuevo/actualizar personaje -->
+                    <StackPanel.Styles>
+                        <Style Selector="Button">
+                            <Setter Property="Background" Value="#1E88E5"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="CornerRadius" Value="6"/>
+                            <Setter Property="Padding" Value="12,6"/>
+                        </Style>
+                    </StackPanel.Styles>
+                    <Button Content="Aceptar"
+                            Command="{Binding AceptarCommand}"
+                            IsEnabled="{Binding PuedeAceptar}"
+                            Width="100"/>
+                </StackPanel>
+                
+                <!-- Botón cancelar -->
+                <StackPanel>
+                    <!-- Estilos de botón de cancelar nuevo/actualizar personaje -->
+                    <StackPanel.Styles>
+                        <Style Selector="Button">
+                            <Setter Property="Background" Value="#F44336"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="CornerRadius" Value="6"/>
+                            <Setter Property="Padding" Value="12,6"/>
+                        </Style>
+                    </StackPanel.Styles>
+                    <Button Content="Cancelar"
+                            Command="{Binding CancelarCommand}"
+                            Width="100"/>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
